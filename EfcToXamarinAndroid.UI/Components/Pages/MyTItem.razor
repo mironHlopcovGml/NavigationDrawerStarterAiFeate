@@ -1,0 +1,29 @@
+@typeparam TItem
+<div class="transaction-item" @onclick="() => OnItemClick.InvokeAsync(Item)">
+    <div class="icon-container @(infoTitleColor == "green" ? "income" : "expense")">
+        <MudIcon Icon="@(infoTitleColor == "green" ? Icons.Material.Filled.SouthWest : Icons.Material.Filled.NorthEast)" Size="Size.Small" />
+    </div>
+
+    <div class="content-body">
+        <div class="row-1">
+            <p class="item-title">@ItemTitle</p>
+            <p class="date-text">@infoLabel</p>
+        </div>
+
+        <div class="row-2">
+            <p class="item-subtitle">@ItemLabel</p>
+            <p class="amount-text @(infoTitleColor == "green" ? "income" : "expense")">@infoTitle</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Icon { get; set; } = string.Empty;
+    [Parameter] public string ItemTitle { get; set; } = string.Empty;
+    [Parameter] public string ItemLabel { get; set; } = string.Empty;
+    [Parameter] public string infoTitle { get; set; } = string.Empty;
+    [Parameter] public string infoTitleColor { get; set; } = string.Empty;
+    [Parameter] public string infoLabel { get; set; } = string.Empty;
+    [Parameter] public TItem Item { get; set; }
+    [Parameter] public EventCallback<TItem> OnItemClick { get; set; }
+}
