@@ -183,7 +183,7 @@ html {
     min-height: 60vh;
     border-radius: 32px 32px 0 0;
     margin-top: -24px;
-    padding: 24px 16px 140px 16px;
+    padding: 24px 0px 140px 0px;
     box-shadow: 0px -10px 20px rgba(0, 0, 0, 0.1);
     position: relative;
     z-index: 20;
@@ -191,20 +191,18 @@ html {
 }
 
 /* === СТИЛИ ТРАНЗАКЦИЙ (MyTItem) === */
-.transaction-list {
+.content-body {
     display: flex;
     flex-direction: column;
+    flex-grow: 1; /* Занимает всё пространство справа от иконки */
+    min-width: 0; /* Важно для работы ellipsis */
 }
 
 .transaction-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 16px 12px;
-    border-radius: 16px;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    background: transparent;
+    padding: 12px;
+    gap: 0px;
 }
 
 .transaction-item:hover {
@@ -237,44 +235,20 @@ html {
     color: #f44336;
 }
 
-.item-details {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.item-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--mud-palette-text-primary);
+.item-title, .item-subtitle {
+    flex-grow: 1; /* Растягивается, отдавая остаток под сумму/дату */
     margin: 0;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap; /* Ограничиваем одной строкой для аккуратности */
 }
 
-.item-subtitle {
-    font-size: 0.85rem;
-    color: var(--mud-palette-text-secondary);
-    margin: 2px 0 0 0;
+.date-text, .amount-text {
+    flex-shrink: 0; /* Сумма и дата никогда не сжимаются и не обрезаются */
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-}
-
-.amount-details {
     text-align: right;
-    margin-left: 12px;
-    flex-shrink: 0;
 }
 
-.amount-text {
-    font-weight: 700;
-    font-size: 1rem;
-    margin: 0;
-}
 
 .amount-text.income {
     color: #4caf50;
@@ -284,10 +258,25 @@ html {
     color: #f44336;
 }
 
-.date-text {
-    font-size: 0.75rem;
-    color: var(--mud-palette-text-disabled);
-    margin: 2px 0 0 0;
+.item-title {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.item-subtitle {
+    font-weight: 300;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.amount-text {
+    font-weight: 600;
+}
+.row-1, .row-2 {
+    display: flex;
+    justify-content: space-between; /* Текст влево, цифры вправо */
+    align-items: baseline;
+    gap: 8px;
 }
 
 .bottom-nav {
